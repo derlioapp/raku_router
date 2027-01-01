@@ -35,7 +35,7 @@ jobs:
 
       # 1. Build the live demo: the example app, compiled for web into /demo/.
       #    base-href matches the Pages base (/raku_router) + the /demo/ mount point.
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
         with:
           channel: stable
       - name: Build the live demo (Flutter web)
@@ -50,10 +50,10 @@ jobs:
       # Version pinned here: the `packageManager` field lives in
       # website/package.json, but this action runs at the repo root and can't
       # see it, so it must be told the version explicitly.
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
         with:
           version: 11.9.0
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 'lts/*'
           cache: pnpm
@@ -67,7 +67,7 @@ jobs:
       # 3. .nojekyll keeps GitHub Pages from stripping Astro's _astro/ assets.
       - name: Upload Pages artifact
         run: touch website/dist/.nojekyll
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: website/dist
 
